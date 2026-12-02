@@ -1,0 +1,64 @@
+.sf-about-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(4.25rem, 7vw, 6rem) clamp(6.5rem, 10vw, 9rem);
+}
+
+.sf-about-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -55% 0;
+  height: 8rem;
+  background-image:
+    linear-gradient(#b5d8ef 1px, transparent 1px),
+    linear-gradient(90deg, #b5d8ef 1px, transparent 1px);
+  background-size: 3.25rem 2rem;
+  mask-image: linear-gradient(transparent, #000a);
+  transform: perspective(19rem) rotateX(52deg);
+  transform-origin: bottom;
+}
+
+.sf-about-hero h1 {
+  max-width: 63rem;
+  margin: 1.6rem auto 1.75rem;
+  font-size: clamp(2.25rem, 4.25vw, 3.85rem);
+  line-height: 1.17;
+  text-wrap: balance;
+}
+
+.sf-about-hero h1 span { white-space: nowrap; }
+
+.sf-about-hero h1 svg {
+  width: .72em;
+  height: .72em;
+  vertical-align: -.06em;
+}
+
+.sf-about-story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.sf-about-story img {
+  height: auto;
+  border-radius: .55rem;
+}
+
+.sf-about-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.sf-about-values .sf-card:hover { border-color: var(--sf-line); }
+.sf-about-values svg { margin-bottom: 1.5rem; }
+.sf-about-values .sf-card p { margin-bottom: 0; }
+
+@media (max-width: 700px) {
+  .sf-about-story, .sf-about-values { grid-template-columns: 1fr; }
+}
