@@ -29,8 +29,8 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
   }, [pathname, hash]);
 
   return (
-    <div className="sf-home" id="home">
-      <header className="sf-home-header">
+    <div className={pathname === "/" ? "sf-home sf-landing-page" : "sf-home"} id="home">
+      <header className={pathname === "/contact" ? "sf-home-header sf-contact-header" : "sf-home-header"}>
         <div className="sf-wrap sf-header-row">
           <Link className="sf-brand" to="/">Suprefax</Link>
           <nav aria-label="Main navigation">

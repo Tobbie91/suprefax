@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import hero from "../assets/home/hero.jpg";
 import business from "../assets/home/business.jpg";
@@ -7,8 +7,20 @@ import MarketingLayout, { ContactSection } from "./MarketingLayout";
 import Icon from "./MarketingIcon";
 import { audiences, services } from "./marketingContent";
 
+function scrollExamples(container: HTMLDivElement | null, direction: number) {
+  const card = container?.firstElementChild;
+  if (!container || !card) return;
+  const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(container).columnGap);
+  const max = container.scrollWidth - container.clientWidth;
+  const next = container.scrollLeft + direction * step;
+  const atEnd = container.scrollLeft >= max - 2;
+  const atStart = container.scrollLeft <= 2;
+  container.scrollTo({ left: direction > 0 && atEnd ? 0 : direction < 0 && atStart ? max : next });
+}
+
 export default function Home() {
   const [audienceIndex, setAudienceIndex] = useState(0);
+  const [examplesPaused, setExamplesPaused] = useState(false);
   const cards = useRef<HTMLDivElement>(null);
   const audience = audiences[audienceIndex];
 
@@ -16,17 +28,19 @@ export default function Home() {
     setAudienceIndex((index) => (index + direction + audiences.length) % audiences.length);
   }
 
-  function scrollExamples(direction: number) {
-    const container = cards.current;
-    const card = container?.firstElementChild;
-    if (!container || !card) return;
-    const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(container).columnGap);
-    const max = container.scrollWidth - container.clientWidth;
-    const next = container.scrollLeft + direction * step;
-    const atEnd = container.scrollLeft >= max - 2;
-    const atStart = container.scrollLeft <= 2;
-    container.scrollTo({ left: direction > 0 && atEnd ? 0 : direction < 0 && atStart ? max : next });
-  }
+  useEffect(() => {
+    if (examplesPaused) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const timer = window.setInterval(() => {
+      const track = cards.current;
+      if (!track || document.hidden || reducedMotion.matches || track.matches(":hover, :focus-within")) return;
+      const { top, bottom } = track.getBoundingClientRect();
+      if (top < window.innerHeight && bottom > 0) scrollExamples(track, 1);
+    }, 4000);
+
+    return () => window.clearInterval(timer);
+  }, [examplesPaused]);
 
   return (
     <MarketingLayout>
@@ -60,7 +74,8 @@ export default function Home() {
               <Icon name={service.icon} />
               <h3>{service.name}</h3>
               <p>{service.description}</p>
-              <span className="sf-text-link">See example</span>
+              <span className="sf-text-link sf-card-arrow" aria-hidden="true">→</span>
+              <span className="sf-visually-hidden">See example</span>
             </a>)}
           </div>
         </div>
@@ -114,8 +129,11 @@ export default function Home() {
           <div className="sf-section-heading">
             <h2>Everyday obligations.<br />Extraordinary follow-through.</h2>
             <div className="sf-controls">
-              <button type="button" aria-label="Previous service example" onClick={() => scrollExamples(-1)}>←</button>
-              <button type="button" aria-label="Next service example" onClick={() => scrollExamples(1)}>→</button>
+              <button type="button" className="sf-carousel-toggle" onClick={() => setExamplesPaused((paused) => !paused)}>
+                {examplesPaused ? "Play" : "Pause"}
+              </button>
+              <button type="button" aria-label="Previous service example" onClick={() => scrollExamples(cards.current, -1)}>←</button>
+              <button type="button" aria-label="Next service example" onClick={() => scrollExamples(cards.current, 1)}>→</button>
             </div>
           </div>
           <p className="sf-lead">Practical support across the tasks your business depends on.</p>

@@ -16,12 +16,19 @@
 
 .sf-contact-guidance h2 {
   margin: .75rem 0 .6rem;
-  font-size: clamp(1.2rem, 1.55vw, 1.45rem);
+  font-size: clamp(1.45rem, 1.85vw, 1.75rem);
   letter-spacing: 0;
 }
 
-.sf-contact-guidance p { color: var(--sf-muted); }
+.sf-contact-guidance p {
+  color: var(--sf-muted);
+  font-size: clamp(1.08rem, 1.35vw, 1.25rem);
+}
 
 @media (max-width: 640px) {
   .sf-contact-guidance { grid-template-columns: 1fr; }
+}
+
+.sf-contact-header .sf-header-row {
+  font-size: clamp(1.04rem, 1.25vw, 1.18rem);
 }

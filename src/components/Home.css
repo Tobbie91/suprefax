@@ -72,11 +72,11 @@ body:has(.sf-home) { margin: 0; }
 
 .sf-diagram { max-width: 62.5rem; margin: 0 auto 1rem; padding: clamp(1rem, 4vw, 3rem); display: grid; grid-template-columns: 1fr 1.1fr 1fr; align-items: center; gap: clamp(.5rem, 7vw, 6rem); background-image: linear-gradient(#e9f3fa 1px, transparent 1px), linear-gradient(90deg,#e9f3fa 1px,transparent 1px); background-size: 2rem 2rem; }
 .sf-nodes { position: relative; display: grid; gap: clamp(1rem, 4vw, 3.5rem); }
-.sf-nodes::before { content: ""; position: absolute; top: calc((100% - 2 * clamp(1rem, 4vw, 3.5rem)) / 6); bottom: calc((100% - 2 * clamp(1rem, 4vw, 3.5rem)) / 6); border-inline-start: 2px dashed #6b9ccc; }
+.sf-nodes::before { content: ""; position: absolute; top: calc((100% - 2 * clamp(1rem, 4vw, 3.5rem)) / 6); bottom: calc((100% - 2 * clamp(1rem, 4vw, 3.5rem)) / 6); }
 .sf-nodes-left::before { left: calc(100% + clamp(.5rem, 7vw, 6rem) / 2); }
 .sf-nodes-right::before { right: calc(100% + clamp(.5rem, 7vw, 6rem) / 2); }
 .sf-nodes > div, .sf-hub { position: relative; display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .85rem .4rem; border-radius: .55rem; border: 1px solid var(--sf-line); background: #fff; box-shadow: 0 .6rem 1.5rem #0a243b12; }
-.sf-nodes > div::after { position: absolute; content: ""; top: 50%; width: clamp(.5rem, 7vw, 6rem); border-top: 2px dashed #6b9ccc; }
+.sf-nodes > div::after { position: absolute; content: ""; top: 50%; width: clamp(.5rem, 7vw, 6rem); }
 .sf-nodes > div:not(:nth-child(2))::after { width: calc(clamp(.5rem, 7vw, 6rem) / 2); }
 .sf-nodes-left > div::after { left: 100%; }
 .sf-nodes-right > div::after { right: 100%; }
@@ -174,4 +174,60 @@ body:has(.sf-home) { margin: 0; }
 
 @media (max-width: 760px) {
   .sf-split-hero { grid-template-columns: 1fr; }
+}
+
+.sf-landing-page { font-size: clamp(1.075rem, 1.3vw, 1.2rem); }
+
+.sf-landing-page .sf-hero h1 {
+  font-size: clamp(3.2rem, 7.35vw, 7rem);
+  text-wrap: balance;
+}
+
+.sf-landing-page .sf-hero-copy > p { font-size: clamp(1.2rem, 1.55vw, 1.45rem); }
+.sf-landing-page h2 { font-size: clamp(2.65rem, 4.55vw, 4.5rem); }
+.sf-landing-page .sf-card h3 { font-size: clamp(1.4rem, 1.85vw, 1.75rem); }
+.sf-landing-page .sf-eyebrow { font-size: .95rem; }
+.sf-landing-page .sf-section-intro > p:not(.sf-eyebrow),
+.sf-landing-page .sf-lead,
+.sf-landing-page .sf-audience-detail p { font-size: clamp(1.16rem, 1.45vw, 1.35rem); }
+.sf-landing-page .sf-audience-strip > div { font-size: clamp(1.2rem, 1.5vw, 1.4rem); }
+
+.sf-card-arrow { align-self: flex-start; font-size: 1.75rem; line-height: 1; }
+.sf-controls .sf-carousel-toggle { width: auto; padding-inline: .7rem; font-size: .9rem; }
+
+.sf-nodes::before,
+.sf-nodes > div::after {
+  background-color: var(--sf-line);
+  background-repeat: repeat;
+  animation: sf-flow 1.8s linear infinite;
+}
+
+.sf-nodes::before {
+  width: 2px;
+  background-image: linear-gradient(to bottom, var(--sf-blue) 0 9px, transparent 9px);
+  background-size: 100% 26px;
+  --sf-flow-y: 26px;
+}
+
+.sf-nodes > div::after {
+  height: 2px;
+  background-image: linear-gradient(to right, var(--sf-blue) 0 9px, transparent 9px);
+  background-size: 26px 100%;
+  --sf-flow-x: 26px;
+}
+
+.sf-nodes-right::before { --sf-flow-y: -26px; }
+
+@keyframes sf-flow {
+  to { background-position: var(--sf-flow-x, 0) var(--sf-flow-y, 0); }
+}
+
+
+@media (max-width: 640px) {
+  .sf-landing-page .sf-hero h1 { font-size: clamp(2.85rem, 10vw, 4.2rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-nodes::before, .sf-nodes > div::after { animation: none; }
+  .sf-controls .sf-carousel-toggle { display: none; }
 }

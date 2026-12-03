@@ -1,13 +1,10 @@
+import { Link } from "react-router-dom";
 import contactPhoto from "../assets/home/contact.jpg";
 import Icon from "./MarketingIcon";
 import MarketingLayout from "./MarketingLayout";
 import "./Contact.css";
 
 const email = "hello@suprefax.com";
-const subject = encodeURIComponent("Business support brief");
-const body = encodeURIComponent("Hello Suprefax,\r\n\r\nBusiness obligation: \r\nParties involved: \r\nDeadline: \r\n\r\nThank you.");
-const briefUrl = `mailto:${email}?subject=${subject}&body=${body}`;
-
 const guidance = [
   { icon: "clock", title: "Same business day", description: "Our response time to your brief." },
   { icon: "mail", title: "A clear starting point", description: "Include the obligation, the parties and the deadline. Leave sensitive account details out of your first email." },
@@ -24,7 +21,7 @@ export default function Contact() {
             <h1>Your next step starts with a conversation.</h1>
             <p className="sf-lead">Share your business obligation, the parties involved and your deadline. We will help you understand the way forward.</p>
             <div id="send-brief" className="sf-brief-actions">
-              <a className="sf-button sf-primary" href={briefUrl}><Icon name="mail" />Send your brief</a>
+              <Link className="sf-button sf-primary" to="/login"><Icon name="mail" />Send your brief</Link>
               <a className="sf-text-link" href={`mailto:${email}`}>{email}</a>
             </div>
           </div>
@@ -34,7 +31,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="sf-section" aria-label="Emailing your brief">
+      <section className="sf-section" aria-label="What to expect">
         <div className="sf-wrap sf-contact-guidance">
           {guidance.map(({ icon, title, description }) => (
             <div key={title}>
