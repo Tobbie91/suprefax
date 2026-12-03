@@ -119,11 +119,6 @@ export default function Login() {
     <div className="suprefax-login">
       <div className="sx-left">
         <div className="sx-left-header">
-          <div className="sx-logo-mark">
-            <svg viewBox="0 0 16 16">
-              <path d="M2 2h4v12H2V2zm8 0h4v12h-4V2zm-4 4h4v4H6V6z" />
-            </svg>
-          </div>
           <span className="sx-logo-name">Suprefax</span>
         </div>
 

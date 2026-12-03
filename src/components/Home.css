@@ -240,7 +240,6 @@ body:has(.sf-home) { margin: 0; }
 }
 
 @media (max-width: 760px), (pointer: coarse) {
-  .sf-nodes::before, .sf-nodes > div::after { animation: none; }
   .sf-controls .sf-carousel-toggle { display: none; }
 }
 
@@ -283,3 +282,30 @@ body:has(.sf-home) { margin: 0; }
 
 .sf-examples { position: relative; max-width: 100%; }
 .sf-diagram > * { min-width: 0; }
+
+@media (max-width: 640px) {
+  .sf-landing-page .sf-audience-strip > div,
+  .sf-audience-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    font-size: clamp(.875rem, 3.55vw, 1rem);
+    line-height: 1.25;
+  }
+
+  .sf-landing-page .sf-audience-strip a,
+  .sf-audience-buttons button {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: .45rem .25rem;
+    text-align: center;
+  }
+
+  .sf-landing-page .sf-audience-strip a {
+    background: var(--sf-tint);
+    border-radius: .5rem;
+  }
+
+  .sf-audience-buttons { margin-block: 1rem 1.5rem; }
+}
