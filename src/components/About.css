@@ -12,8 +12,8 @@
   inset: auto -55% 0;
   height: 8rem;
   background-image:
-    linear-gradient(#b5d8ef 1px, transparent 1px),
-    linear-gradient(90deg, #b5d8ef 1px, transparent 1px);
+    linear-gradient(#d2dbf7 1px, transparent 1px),
+    linear-gradient(90deg, #d2dbf7 1px, transparent 1px);
   background-size: 3.25rem 2rem;
   mask-image: linear-gradient(transparent, #000a);
   transform: perspective(19rem) rotateX(52deg);

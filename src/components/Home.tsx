@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import hero from "../assets/home/hero.jpg";
+import hero from "../assets/home/hero-clean.jpg";
 import business from "../assets/home/business.jpg";
 import records from "../assets/home/records.jpg";
 import MarketingLayout, { ContactSection } from "./MarketingLayout";
@@ -21,6 +21,7 @@ function scrollExamples(container: HTMLDivElement | null, direction: number) {
 export default function Home() {
   const [audienceIndex, setAudienceIndex] = useState(0);
   const [examplesPaused, setExamplesPaused] = useState(false);
+  const heroArt = useRef<HTMLDivElement>(null);
   const cards = useRef<HTMLDivElement>(null);
   const audience = audiences[audienceIndex];
 
@@ -29,12 +30,23 @@ export default function Home() {
   }
 
   useEffect(() => {
+    const art = heroArt.current;
+    if (!art || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      art.classList.toggle("sf-hero-art-visible", entry.isIntersecting);
+    }, { threshold: 0.2 });
+    observer.observe(art);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (examplesPaused) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const manualOnly = window.matchMedia("(max-width: 760px), (pointer: coarse), (prefers-reduced-motion: reduce)");
     const timer = window.setInterval(() => {
       const track = cards.current;
-      if (!track || document.hidden || reducedMotion.matches || track.matches(":hover, :focus-within")) return;
+      if (!track || document.hidden || manualOnly.matches || track.matches(":hover, :focus-within")) return;
       const { top, bottom } = track.getBoundingClientRect();
       if (top < window.innerHeight && bottom > 0) scrollExamples(track, 1);
     }, 4000);
@@ -54,7 +66,14 @@ export default function Home() {
             <Link className="sf-button sf-primary" to="/contact">Get support</Link>
           </div>
         </div>
-        <img className="sf-hero-image" src={hero} alt="Two business professionals working together beside illustrations of accounts, documents and transactions" />
+        <div className="sf-hero-art" ref={heroArt}>
+          <img className="sf-hero-image" src={hero} width="1920" height="640" alt="Two business professionals working together beside illustrations of accounts, documents and transactions" />
+          <ul className="sf-hero-statuses" aria-label="Business support outcomes">
+            <li><Icon name="bank" />Accounts aligned</li>
+            <li><Icon name="document" />Documents ready</li>
+            <li><Icon name="receipt" />Progress recorded</li>
+          </ul>
+        </div>
       </section>
 
       <div className="sf-wrap sf-audience-strip sf-center">

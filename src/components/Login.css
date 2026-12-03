@@ -164,11 +164,6 @@
   font-weight: 500;
   color: #fff;
 }
-.sx-pl-range {
-  font-size: 11px;
-  color: rgba(255, 255, 255, .35);
-  margin-top: 1px;
-}
 
 /* RIGHT PANEL */
 .sx-right {
@@ -407,4 +402,21 @@
   .sx-hero-headline {
     font-size: 32px;
   }
+}
+
+body:has(.suprefax-login) { margin: 0; }
+
+.sx-role-btn { font: inherit; color: inherit; }
+.sx-role-text, .sx-role-desc { display: block; }
+.sx-pl-dot { background: #78a8ff; }
+
+@media (max-width: 640px) {
+  .sx-left { padding: 1.15rem 1rem; }
+  .sx-hero-text, .sx-products-list { display: none; }
+  .sx-right { align-items: flex-start; padding: 1.6rem 1rem; }
+  .sx-role-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+  .sx-role-btn { padding: .75rem .25rem; }
+  .sx-fi { font-size: 16px; }
+  .sx-si-sub { font-size: 1rem; margin-bottom: 1.25rem; }
+  .sx-form-row { flex-wrap: wrap; gap: .5rem; }
 }

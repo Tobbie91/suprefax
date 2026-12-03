@@ -6,6 +6,7 @@ import useStore from "../store/useStore";
 import { initSocket } from "../socket";
 import type { AuthResponse, UserRole } from "../types/api";
 import "./Login.css";
+import { services } from "./marketingContent";
 
 interface RoleOption {
   key: UserRole;
@@ -19,8 +20,8 @@ interface RoleOption {
 const ROLES: RoleOption[] = [
   {
     key: "borrower",
-    label: "Borrower",
-    desc: "Apply & track loans",
+    label: "Customer",
+    desc: "Manage requests",
     accent: "var(--blue)",
     bg: "var(--blue-lt)",
     icon: (
@@ -53,13 +54,6 @@ const ROLES: RoleOption[] = [
       </svg>
     ),
   },
-];
-
-const PRODUCTS = [
-  { color: "#1B4FD8", name: "Student POF", range: "Proof of funds for student visa & admissions · ₦500K – ₦10M" },
-  { color: "#0F7B6C", name: "Travel POF", range: "Embassy proof of funds for international travel · ₦200K – ₦5M" },
-  { color: "#6D28D9", name: "LPO financing", range: "Fund fulfilment of Local Purchase Orders · Up to ₦20M" },
-  { color: "#C2410C", name: "Soft business loan", range: "Low-interest loans for small businesses · ₦500K – ₦15M" },
 ];
 
 const ROLE_ROUTES: Record<UserRole, string> = {
@@ -102,7 +96,7 @@ export default function Login() {
 
       if (data.user.role !== selectedRole) {
         setInfo(
-          `You selected ${activeRole.label} but your account role is ${data.user.role}. Routing to your dashboard.`
+          `You selected ${activeRole.label} but your account role is ${ROLES.find((role) => role.key === data.user.role)?.label ?? "different"}. Routing to your dashboard.`
         );
       }
 
@@ -134,26 +128,24 @@ export default function Login() {
         </div>
 
         <div className="sx-hero-text">
-          <div className="sx-hero-eyebrow">Financial Services Portal</div>
+          <div className="sx-hero-eyebrow">Business Support Portal</div>
           <div className="sx-hero-headline">
-            Move money
+            The support your
             <br />
-            with confidence.
+            business deserves.
           </div>
           <div className="sx-hero-sub">
-            A secure platform connecting borrowers, agents, and administrators
-            for loans, proof of funds, and business financing.
+            Sign in to access your Suprefax workspace and keep your requests moving.
           </div>
         </div>
 
         <div className="sx-products-list">
-          <div className="sx-pl-label">Our products</div>
-          {PRODUCTS.map((p) => (
-            <div className="sx-pl-item" key={p.name}>
-              <div className="sx-pl-dot" style={{ background: p.color }} />
+          <div className="sx-pl-label">Our services</div>
+          {services.map((service) => (
+            <div className="sx-pl-item" key={service.name}>
+              <div className="sx-pl-dot" />
               <div>
-                <div className="sx-pl-name">{p.name}</div>
-                <div className="sx-pl-range">{p.range}</div>
+                <div className="sx-pl-name">{service.name}</div>
               </div>
             </div>
           ))}
@@ -170,19 +162,21 @@ export default function Login() {
           <div className="sx-role-label">I am signing in as</div>
           <div className="sx-role-grid">
             {ROLES.map((r) => (
-              <div
+              <button
+                type="button"
+                aria-pressed={selectedRole === r.key}
                 key={r.key}
                 className={`sx-role-btn${
                   selectedRole === r.key ? ` active r-${r.key === "borrower" ? "customer" : r.key}` : ""
                 }`}
                 onClick={() => setSelectedRole(r.key)}
               >
-                <div className="sx-role-icon" style={{ background: r.bg }}>
+                <span className="sx-role-icon" style={{ background: r.bg }}>
                   {r.icon}
-                </div>
-                <div className="sx-role-text">{r.label}</div>
-                <div className="sx-role-desc">{r.desc}</div>
-              </div>
+                </span>
+                <span className="sx-role-text">{r.label}</span>
+                <span className="sx-role-desc">{r.desc}</span>
+              </button>
             ))}
           </div>
 
@@ -190,9 +184,10 @@ export default function Login() {
           {info && <div className="sx-info-box">{info}</div>}
 
           <div className="sx-fg">
-            <label className="sx-fl">Email address</label>
+            <label className="sx-fl" htmlFor="login-email">Email address</label>
             <input
               className="sx-fi"
+              id="login-email"
               type="email"
               autoComplete="email"
               placeholder="you@email.com"
@@ -202,10 +197,11 @@ export default function Login() {
           </div>
 
           <div className="sx-fg">
-            <label className="sx-fl">Password</label>
+            <label className="sx-fl" htmlFor="login-password">Password</label>
             <div className="sx-fi-wrap">
               <input
                 className="sx-fi"
+                id="login-password"
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
                 placeholder="Your password"
@@ -258,7 +254,7 @@ export default function Login() {
 
           <div className="sx-si-footer">
             New to Suprefax?{" "}
-            <Link to="/signup">Create a borrower account</Link>
+            <Link to="/signup">Create a customer account</Link>
             <br />
             By signing in you agree to our <a>Terms of Service</a> and{" "}
             <a>Privacy Policy</a>
