@@ -33,7 +33,6 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
       <header className={pathname === "/contact" ? "sf-home-header sf-contact-header" : "sf-home-header"}>
         <div className="sf-wrap sf-header-row">
           <Link className="sf-brand" to="/">Suprefax</Link>
-          {pathname === "/" && <span className="sf-mobile-tagline">Proudly Nigerian</span>}
           <nav aria-label="Main navigation">
             {navigation.map(([label, href]) =>
               <NavLink key={href} to={href} end>{label}</NavLink>
@@ -54,7 +53,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
               {navigation.map(([label, href]) => <Link key={href} to={href}>{label}</Link>)}
               <Link to="/login">Log in</Link>
             </nav>
-            <div><p>Lagos, Nigeria</p><a href="mailto:hello@suprefax.com">hello@suprefax.com</a><p>Lawful engagements only.</p></div>
+            <div><p>Oyo, Nigeria</p><a href="mailto:hello@suprefax.com">hello@suprefax.com</a><p>Lawful engagements only.</p></div>
           </div>
           <p className="sf-footer-note">Suprefax · Nigerian business, supported.</p>
         </div>
