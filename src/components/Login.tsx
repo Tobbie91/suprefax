@@ -5,8 +5,8 @@ import { api } from "../api/client";
 import useStore from "../store/useStore";
 import { initSocket } from "../socket";
 import type { AuthResponse, UserRole } from "../types/api";
+import SupportStatuses from "./SupportStatuses";
 import "./Login.css";
-import { services } from "./marketingContent";
 
 interface RoleOption {
   key: UserRole;
@@ -139,17 +139,7 @@ export default function Login() {
           </div>
         </div>
 
-        <div className="sx-products-list">
-          <div className="sx-pl-label">Our services</div>
-          {services.map((service) => (
-            <div className="sx-pl-item" key={service.name}>
-              <div className="sx-pl-dot" />
-              <div>
-                <div className="sx-pl-name">{service.name}</div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <SupportStatuses />
       </div>
 
       <div className="sx-right">

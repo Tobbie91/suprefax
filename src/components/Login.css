@@ -7,9 +7,9 @@
   --dim: #A0A0A0;
   --border: #E2E0D8;
   --border2: #D0CECC;
-  --blue: #1B4FD8;
-  --blue-lt: #EBF0FF;
-  --blue-dk: #1240B0;
+  --blue: var(--suprefax-blue);
+  --blue-lt: #e4f4fb;
+  --blue-dk: #155595;
   --teal: #0F7B6C;
   --teal-lt: #E6F5F3;
   --amber: #B45309;
@@ -43,7 +43,7 @@
 /* LEFT PANEL */
 .sx-left {
   width: 52%;
-  background: var(--ink2);
+  background: var(--suprefax-sky);
   display: flex;
   flex-direction: column;
   padding: 48px 56px;
@@ -58,7 +58,7 @@
   width: 600px;
   height: 600px;
   border-radius: 50%;
-  background: rgba(27, 79, 216, .08);
+  background: rgba(29, 108, 186, .08);
   pointer-events: none;
 }
 .sx-left::after {
@@ -96,7 +96,7 @@
 .sx-logo-name {
   font-family: var(--font-serif);
   font-size: 22px;
-  color: #fff;
+  color: #0a243b;
   font-weight: 400;
 }
 .sx-hero-text {
@@ -115,56 +115,16 @@
   font-family: var(--font-serif);
   font-size: 46px;
   line-height: 1.15;
-  color: #fff;
+  color: #0a243b;
   margin-bottom: 20px;
   font-style: italic;
 }
 .sx-hero-sub {
   font-size: 16px;
-  color: rgba(255, 255, 255, .55);
+  color: #46596a;
   line-height: 1.75;
   max-width: 380px;
 }
-.sx-products-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: auto;
-  position: relative;
-}
-.sx-pl-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, .3);
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.sx-pl-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  border-radius: var(--r2);
-  border: 1px solid rgba(255, 255, 255, .08);
-  background: rgba(255, 255, 255, .04);
-  transition: border-color .2s;
-}
-.sx-pl-item:hover {
-  border-color: rgba(255, 255, 255, .15);
-}
-.sx-pl-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.sx-pl-name {
-  font-size: 13px;
-  font-weight: 500;
-  color: #fff;
-}
-
 /* RIGHT PANEL */
 .sx-right {
   flex: 1;
@@ -408,11 +368,11 @@ body:has(.suprefax-login) { margin: 0; }
 
 .sx-role-btn { font: inherit; color: inherit; }
 .sx-role-text, .sx-role-desc { display: block; }
-.sx-pl-dot { background: #78a8ff; }
 
 @media (max-width: 640px) {
   .sx-left { padding: 1.15rem 1rem; }
-  .sx-hero-text, .sx-products-list { display: none; }
+  .sx-hero-text { display: none; }
+  .sx-left-header { margin-bottom: .6rem; }
   .sx-right { align-items: flex-start; padding: 1.6rem 1rem; }
   .sx-role-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
   .sx-role-btn { padding: .75rem .25rem; }

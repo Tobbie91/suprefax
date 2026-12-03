@@ -33,6 +33,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
       <header className={pathname === "/contact" ? "sf-home-header sf-contact-header" : "sf-home-header"}>
         <div className="sf-wrap sf-header-row">
           <Link className="sf-brand" to="/">Suprefax</Link>
+          {pathname === "/" && <span className="sf-mobile-tagline">Proudly Nigerian</span>}
           <nav aria-label="Main navigation">
             {navigation.map(([label, href]) =>
               <NavLink key={href} to={href} end>{label}</NavLink>

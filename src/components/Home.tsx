@@ -4,6 +4,7 @@ import hero from "../assets/home/hero-clean.jpg";
 import business from "../assets/home/business.jpg";
 import records from "../assets/home/records.jpg";
 import MarketingLayout, { ContactSection } from "./MarketingLayout";
+import SupportStatuses from "./SupportStatuses";
 import Icon from "./MarketingIcon";
 import { audiences, services } from "./marketingContent";
 
@@ -21,24 +22,12 @@ function scrollExamples(container: HTMLDivElement | null, direction: number) {
 export default function Home() {
   const [audienceIndex, setAudienceIndex] = useState(0);
   const [examplesPaused, setExamplesPaused] = useState(false);
-  const heroArt = useRef<HTMLDivElement>(null);
   const cards = useRef<HTMLDivElement>(null);
   const audience = audiences[audienceIndex];
 
   function selectAdjacentAudience(direction: number) {
     setAudienceIndex((index) => (index + direction + audiences.length) % audiences.length);
   }
-
-  useEffect(() => {
-    const art = heroArt.current;
-    if (!art || !("IntersectionObserver" in window)) return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      art.classList.toggle("sf-hero-art-visible", entry.isIntersecting);
-    }, { threshold: 0.2 });
-    observer.observe(art);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     if (examplesPaused) return;
@@ -66,13 +55,9 @@ export default function Home() {
             <Link className="sf-button sf-primary" to="/contact">Get support</Link>
           </div>
         </div>
-        <div className="sf-hero-art" ref={heroArt}>
-          <img className="sf-hero-image" src={hero} width="1920" height="640" alt="Two business professionals working together beside illustrations of accounts, documents and transactions" />
-          <ul className="sf-hero-statuses" aria-label="Business support outcomes">
-            <li><Icon name="bank" />Accounts aligned</li>
-            <li><Icon name="document" />Documents ready</li>
-            <li><Icon name="receipt" />Progress recorded</li>
-          </ul>
+        <div className="sf-hero-art">
+          <img className="sf-hero-image" src={hero} width="1600" height="900" alt="Two business professionals working together beside illustrations of accounts, documents and transactions" />
+          <SupportStatuses />
         </div>
       </section>
 
